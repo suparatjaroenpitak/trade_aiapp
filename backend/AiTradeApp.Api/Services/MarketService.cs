@@ -230,11 +230,11 @@ public class MarketService : IMarketService
             return raw.Select(k => new CandlestickDto
             {
                 Time = k[0].GetInt64() / 1000,
-                Open = decimal.Parse(k[1].GetRawText()),
-                High = decimal.Parse(k[2].GetRawText()),
-                Low = decimal.Parse(k[3].GetRawText()),
-                Close = decimal.Parse(k[4].GetRawText()),
-                Volume = decimal.Parse(k[5].GetRawText()),
+                Open = decimal.Parse(k[1].GetString() ?? "0", System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture),
+                High = decimal.Parse(k[2].GetString() ?? "0", System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture),
+                Low = decimal.Parse(k[3].GetString() ?? "0", System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture),
+                Close = decimal.Parse(k[4].GetString() ?? "0", System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture),
+                Volume = decimal.Parse(k[5].GetString() ?? "0", System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture),
             }).ToList();
         }
         catch (Exception ex)

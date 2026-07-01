@@ -77,7 +77,7 @@ builder.Services.AddHttpClient("OllamaClient", client =>
 });
 builder.Services.AddHttpClient<IMarketService, MarketService>(client =>
 {
-    client.Timeout = TimeSpan.FromSeconds(15);
+    client.Timeout = TimeSpan.FromSeconds(60);
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
 
