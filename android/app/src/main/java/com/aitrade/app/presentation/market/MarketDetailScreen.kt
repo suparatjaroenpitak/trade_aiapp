@@ -1,37 +1,19 @@
 package com.aitrade.app.presentation.market
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aitrade.app.ui.components.CandlestickChart
+import com.aitrade.app.ui.components.*
 import com.aitrade.app.ui.theme.*
 
 @Composable
@@ -113,23 +95,38 @@ fun MarketDetailScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             // Chart
+            var activeTool by remember { mutableStateOf(DrawingTool.NONE) }
+            var drawingLines by remember { mutableStateOf(listOf<DrawingLine>()) }
+
             if (uiState.isDetailLoading) {
                 CircularProgressIndicator(
                     modifier = Modifier.align(Alignment.CenterHorizontally),
                     color = MaterialTheme.colorScheme.primary,
                 )
             } else {
-                CandlestickChart(
-                    candles = detail.candles,
-                    ema7 = detail.indicators?.ema7,
-                    ema25 = detail.indicators?.ema25,
-                    bollinger = detail.indicators?.bollinger?.let {
-                        com.aitrade.app.domain.model.Bollinger(
-                            upper = it.upper,
-                            middle = it.middle,
-                            lower = it.lower,
-                        )
-                    },
+                Box {
+                    CandlestickChart(
+                        candles = detail.candles,
+                        ema7 = detail.indicators?.ema7,
+                        ema25 = detail.indicators?.ema25,
+                        bollinger = detail.indicators?.bollinger?.let {
+                            com.aitrade.app.domain.model.Bollinger(
+                                upper = it.upper,
+                                middle = it.middle,
+                                lower = it.lower,
+                            )
+                        },
+                    )
+                    ChartDrawingOverlay(
+                        activeTool = activeTool,
+                        lines = drawingLines,
+                        onLinesChanged = { drawingLines = it },
+                    )
+                }
+                DrawingToolbar(
+                    activeTool = activeTool,
+                    onToolSelected = { activeTool = it },
+                    onClearAll = { drawingLines = emptyList() },
                 )
             }
 
