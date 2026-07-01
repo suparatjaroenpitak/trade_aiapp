@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AiTradeApp" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.AiTradeApp.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF0D0D0D</item>
+        <item name="postSplashScreenTheme">@style/Theme.AiTradeApp</item>
+    </style>
+</resources>
