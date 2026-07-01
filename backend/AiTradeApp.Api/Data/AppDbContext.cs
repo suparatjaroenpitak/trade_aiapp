@@ -9,6 +9,7 @@ public class AppDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<Trade> Trades => Set<Trade>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

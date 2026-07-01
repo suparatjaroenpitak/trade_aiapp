@@ -42,13 +42,8 @@ fun NavGraph(navController: NavHostController) {
             }
         }
 
-        navigation(
-            route = Routes.MAIN_GRAPH,
-            startDestination = Routes.DASHBOARD,
-        ) {
-            composable(Routes.DASHBOARD) {
-                // Placeholder - Phase 2
-            }
+        composable(Routes.MAIN_GRAPH) {
+            MainScreen()
         }
     }
 }

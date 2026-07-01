@@ -2,6 +2,9 @@ package com.aitrade.app.di
 
 import com.aitrade.app.BuildConfig
 import com.aitrade.app.data.remote.api.AuthApi
+import com.aitrade.app.data.remote.api.DashboardApi
+import com.aitrade.app.data.remote.api.MarketApi
+import com.aitrade.app.data.remote.api.AiApi
 import com.aitrade.app.util.Constants
 import dagger.Module
 import dagger.Provides
@@ -50,5 +53,23 @@ object NetworkModule {
     @Singleton
     fun provideAuthApi(retrofit: Retrofit): AuthApi {
         return retrofit.create(AuthApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDashboardApi(retrofit: Retrofit): DashboardApi {
+        return retrofit.create(DashboardApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMarketApi(retrofit: Retrofit): MarketApi {
+        return retrofit.create(MarketApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAiApi(retrofit: Retrofit): AiApi {
+        return retrofit.create(AiApi::class.java)
     }
 }
