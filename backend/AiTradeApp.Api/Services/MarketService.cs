@@ -9,6 +9,12 @@ public class MarketService : IMarketService
     private readonly HttpClient _httpClient;
     private readonly ILogger<MarketService> _logger;
 
+    private static readonly JsonSerializerOptions _jsonOptions = new()
+    {
+        NumberHandling = JsonNumberHandling.AllowReadingFromString,
+        PropertyNameCaseInsensitive = true,
+    };
+
     public MarketService(HttpClient httpClient, ILogger<MarketService> logger)
     {
         _httpClient = httpClient;
@@ -21,7 +27,7 @@ public class MarketService : IMarketService
         {
             var response = await _httpClient.GetStringAsync(
                 "https://api.binance.com/api/v3/ticker/24hr");
-            var tickers = JsonSerializer.Deserialize<List<BinanceTicker>>(response);
+            var tickers = JsonSerializer.Deserialize<List<BinanceTicker>>(response, _jsonOptions);
             if (tickers == null) return new();
 
             var usdtPairs = tickers
@@ -52,7 +58,7 @@ public class MarketService : IMarketService
         {
             var response = await _httpClient.GetStringAsync(
                 "https://api.alternative.me/fng/?limit=1");
-            var data = JsonSerializer.Deserialize<FearGreedResponse>(response);
+            var data = JsonSerializer.Deserialize<FearGreedResponse>(response, _jsonOptions);
             var item = data?.Data?.FirstOrDefault();
             if (item == null) return new() { Value = 50, Classification = "Neutral" };
 
@@ -77,12 +83,12 @@ public class MarketService : IMarketService
             using var btcResponse = await _httpClient.GetAsync(
                 "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT");
             var btcJson = await btcResponse.Content.ReadAsStringAsync();
-            var btc = JsonSerializer.Deserialize<BinanceTicker>(btcJson);
+            var btc = JsonSerializer.Deserialize<BinanceTicker>(btcJson, _jsonOptions);
 
             using var globalResponse = await _httpClient.GetAsync(
                 "https://api.binance.com/api/v3/ticker/24hr");
             var allJson = await globalResponse.Content.ReadAsStringAsync();
-            var all = JsonSerializer.Deserialize<List<BinanceTicker>>(allJson);
+            var all = JsonSerializer.Deserialize<List<BinanceTicker>>(allJson, _jsonOptions);
 
             var usdtPairs = all?.Where(t => t.Symbol.EndsWith("USDT") && t.QuoteVolume > 0).ToList();
             var totalVolume = usdtPairs?.Sum(t => t.QuoteVolume) ?? 0;
@@ -114,7 +120,7 @@ public class MarketService : IMarketService
 
             if (string.IsNullOrEmpty(response)) return new();
 
-            var newsResponse = JsonSerializer.Deserialize<CryptoCompareNewsResponse>(response);
+            var newsResponse = JsonSerializer.Deserialize<CryptoCompareNewsResponse>(response, _jsonOptions);
             if (newsResponse?.Data == null) return new();
 
             return newsResponse.Data.Select(n => new NewsItemDto
@@ -144,7 +150,7 @@ public class MarketService : IMarketService
         {
             var response = await _httpClient.GetStringAsync(
                 "https://api.binance.com/api/v3/ticker/24hr");
-            var tickers = JsonSerializer.Deserialize<List<BinanceTicker>>(response);
+            var tickers = JsonSerializer.Deserialize<List<BinanceTicker>>(response, _jsonOptions);
             if (tickers == null) return new();
 
             var usdtPairs = tickers
@@ -185,7 +191,7 @@ public class MarketService : IMarketService
 
             await Task.WhenAll(tickerTask, klinesTask);
 
-            var ticker = JsonSerializer.Deserialize<BinanceTicker>(tickerTask.Result);
+            var ticker = JsonSerializer.Deserialize<BinanceTicker>(tickerTask.Result, _jsonOptions);
             if (ticker == null) return null;
 
             return new MarketDetailDto
@@ -218,7 +224,7 @@ public class MarketService : IMarketService
                 $"https://api.binance.com/api/v3/klines?symbol={fullSymbol}" +
                 $"&interval={interval}&limit={limit}");
 
-            var raw = JsonSerializer.Deserialize<List<List<JsonElement>>>(response);
+            var raw = JsonSerializer.Deserialize<List<List<JsonElement>>>(response, _jsonOptions);
             if (raw == null) return new();
 
             return raw.Select(k => new CandlestickDto
@@ -244,7 +250,7 @@ public class MarketService : IMarketService
         {
             var response = await _httpClient.GetStringAsync(
                 "https://api.binance.com/api/v3/ticker/24hr");
-            var tickers = JsonSerializer.Deserialize<List<BinanceTicker>>(response);
+            var tickers = JsonSerializer.Deserialize<List<BinanceTicker>>(response, _jsonOptions);
             if (tickers == null) return new();
 
             var q = query.ToUpper();
