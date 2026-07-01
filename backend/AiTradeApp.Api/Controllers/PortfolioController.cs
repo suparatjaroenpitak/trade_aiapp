@@ -19,7 +19,7 @@ public class PortfolioController : ControllerBase
     [HttpGet("summary")]
     public async Task<ActionResult<PortfolioSummaryDto>> GetPortfolio()
     {
-        var userId = GetUserId();
+        var userId = this.GetUserId();
         if (userId == null)
             return Unauthorized(new { message = "User not authenticated" });
 

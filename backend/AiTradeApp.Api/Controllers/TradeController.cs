@@ -19,7 +19,7 @@ public class TradeController : ControllerBase
     public async Task<ActionResult<List<TradeDto>>> GetTrades(
         [FromQuery] string? symbol, [FromQuery] string? status)
     {
-        var userId = GetUserId();
+        var userId = this.GetUserId();
         if (userId == null)
             return Unauthorized(new { message = "User not authenticated" });
 
@@ -30,7 +30,7 @@ public class TradeController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<TradeDto>> AddTrade([FromBody] TradeCreateRequest request)
     {
-        var userId = GetUserId();
+        var userId = this.GetUserId();
         if (userId == null)
             return Unauthorized(new { message = "User not authenticated" });
 
@@ -41,7 +41,7 @@ public class TradeController : ControllerBase
     [HttpPost("{id}/close")]
     public async Task<ActionResult> CloseTrade(Guid id, [FromBody] CloseTradeRequest request)
     {
-        var userId = GetUserId();
+        var userId = this.GetUserId();
         if (userId == null)
             return Unauthorized();
 
@@ -56,15 +56,4 @@ public class TradeController : ControllerBase
 public class CloseTradeRequest
 {
     public decimal ExitPrice { get; set; }
-}
-
-public static class ControllerExtensions
-{
-    public static Guid? GetUserId(this ControllerBase controller)
-    {
-        var claim = controller.User.FindFirst(
-            System.Security.Claims.ClaimTypes.NameIdentifier);
-        if (claim == null) return null;
-        return Guid.TryParse(claim.Value, out var id) ? id : null;
-    }
 }

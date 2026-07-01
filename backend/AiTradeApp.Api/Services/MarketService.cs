@@ -88,12 +88,13 @@ public class MarketService : IMarketService
             var totalVolume = usdtPairs?.Sum(t => t.QuoteVolume) ?? 0;
             var totalMarketCap = btc?.LastPrice * 19_500_000m;
 
+            var mc = totalMarketCap ?? 0;
             return new MarketSummaryDto
             {
-                BtcDominance = totalMarketCap > 0
-                    ? Math.Round((totalMarketCap / (totalMarketCap * 2)) * 100, 1)
+                BtcDominance = mc > 0
+                    ? Math.Round((mc / (mc * 2)) * 100, 1)
                     : 0,
-                TotalMarketCap = totalMarketCap ?? 0,
+                TotalMarketCap = mc,
                 TotalVolume = totalVolume,
             };
         }
@@ -276,6 +277,9 @@ public class MarketService : IMarketService
         [JsonPropertyName("symbol")] public string Symbol { get; set; } = "";
         [JsonPropertyName("lastPrice")] public decimal LastPrice { get; set; }
         [JsonPropertyName("priceChangePercent")] public decimal PriceChangePercent { get; set; }
+        [JsonPropertyName("highPrice")] public decimal HighPrice { get; set; }
+        [JsonPropertyName("lowPrice")] public decimal LowPrice { get; set; }
+        [JsonPropertyName("volume")] public decimal Volume { get; set; }
         [JsonPropertyName("quoteVolume")] public decimal QuoteVolume { get; set; }
     }
 
