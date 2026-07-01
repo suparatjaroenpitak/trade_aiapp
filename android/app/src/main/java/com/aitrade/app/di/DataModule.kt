@@ -3,9 +3,11 @@ package com.aitrade.app.di
 import android.content.Context
 import com.aitrade.app.data.local.datastore.TokenDataStore
 import com.aitrade.app.data.repository.AiRepositoryImpl
+import com.aitrade.app.data.repository.TradeRepositoryImpl
 import com.aitrade.app.data.repository.AuthRepositoryImpl
 import com.aitrade.app.data.repository.MarketRepositoryImpl
 import com.aitrade.app.domain.repository.AiRepository
+import com.aitrade.app.domain.repository.TradeRepository
 import com.aitrade.app.domain.repository.AuthRepository
 import com.aitrade.app.domain.repository.MarketRepository
 import dagger.Module
@@ -42,4 +44,10 @@ object DataModule {
     fun provideAiRepository(
         impl: AiRepositoryImpl,
     ): AiRepository = impl
+
+    @Provides
+    @Singleton
+    fun provideTradeRepository(
+        impl: TradeRepositoryImpl,
+    ): TradeRepository = impl
 }

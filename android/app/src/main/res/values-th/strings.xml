@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Trade App</string>
+    <string name="dashboard">แดชบอร์ด</string>
+    <string name="market">ตลาด</string>
+    <string name="portfolio">พอร์ตโฟลิโอ</string>
+    <string name="settings">ตั้งค่า</string>
+    <string name="ai_analysis">วิเคราะห์ AI</string>
+    <string name="login">เข้าสู่ระบบ</string>
+    <string name="register">สมัครสมาชิก</string>
+    <string name="email">อีเมล</string>
+    <string name="password">รหัสผ่าน</string>
+    <string name="username">ชื่อผู้ใช้</string>
+    <string name="sign_in">ลงชื่อเข้าใช้</string>
+    <string name="sign_up">สร้างบัญชี</string>
+    <string name="search">ค้นหา</string>
+    <string name="loading">กำลังโหลด...</string>
+    <string name="retry">ลองอีกครั้ง</string>
+    <string name="logout">ออกจากระบบ</string>
+    <string name="language">ภาษา</string>
+    <string name="total_balance">ยอดคงเหลือ</string>
+    <string name="total_pnl">กำไร/ขาดทุนรวม</string>
+</resources>

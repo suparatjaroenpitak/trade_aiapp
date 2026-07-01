@@ -1,10 +1,9 @@
 package com.aitrade.app.di
 
 import com.aitrade.app.BuildConfig
-import com.aitrade.app.data.remote.api.AuthApi
-import com.aitrade.app.data.remote.api.DashboardApi
-import com.aitrade.app.data.remote.api.MarketApi
-import com.aitrade.app.data.remote.api.AiApi
+import com.aitrade.app.data.local.datastore.TokenDataStore
+import com.aitrade.app.data.remote.AuthInterceptor
+import com.aitrade.app.data.remote.api.*
 import com.aitrade.app.util.Constants
 import dagger.Module
 import dagger.Provides
@@ -23,7 +22,15 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient {
+    fun provideAuthInterceptor(
+        tokenDataStore: TokenDataStore,
+    ): AuthInterceptor = AuthInterceptor(tokenDataStore)
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(
+        authInterceptor: AuthInterceptor,
+    ): OkHttpClient {
         val logging = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG)
                 HttpLoggingInterceptor.Level.BODY
@@ -35,6 +42,7 @@ object NetworkModule {
             .connectTimeout(Constants.CONNECT_TIMEOUT, TimeUnit.SECONDS)
             .readTimeout(Constants.READ_TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(Constants.WRITE_TIMEOUT, TimeUnit.SECONDS)
+            .addInterceptor(authInterceptor)
             .addInterceptor(logging)
             .build()
     }
@@ -51,25 +59,26 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAuthApi(retrofit: Retrofit): AuthApi {
-        return retrofit.create(AuthApi::class.java)
-    }
+    fun provideAuthApi(retrofit: Retrofit): AuthApi =
+        retrofit.create(AuthApi::class.java)
 
     @Provides
     @Singleton
-    fun provideDashboardApi(retrofit: Retrofit): DashboardApi {
-        return retrofit.create(DashboardApi::class.java)
-    }
+    fun provideDashboardApi(retrofit: Retrofit): DashboardApi =
+        retrofit.create(DashboardApi::class.java)
 
     @Provides
     @Singleton
-    fun provideMarketApi(retrofit: Retrofit): MarketApi {
-        return retrofit.create(MarketApi::class.java)
-    }
+    fun provideMarketApi(retrofit: Retrofit): MarketApi =
+        retrofit.create(MarketApi::class.java)
 
     @Provides
     @Singleton
-    fun provideAiApi(retrofit: Retrofit): AiApi {
-        return retrofit.create(AiApi::class.java)
-    }
+    fun provideAiApi(retrofit: Retrofit): AiApi =
+        retrofit.create(AiApi::class.java)
+
+    @Provides
+    @Singleton
+    fun providePortfolioApi(retrofit: Retrofit): PortfolioApi =
+        retrofit.create(PortfolioApi::class.java)
 }
